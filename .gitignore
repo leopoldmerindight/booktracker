@@ -1,0 +1,15 @@
+# Ignorar la base de datos local con datos reales
+database.db
+
+# Ignorar carpetas de Python y caché
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# Ignorar archivos de configuración secreta (si usas .env más adelante)
+.env

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BookTracker - Escritorio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <h1>BookTracker</h1>
+            {% if session.get('user_id') %}
+                <div>
+                    <a href="{{ url_for('main.home') }}">Mi Lista</a> | 
+                    <a href="{{ url_for('main.search') }}">Buscar Libros</a> | 
+                    <a href="{{ url_for('main.logout') }}">Cerrar Sesión ({{ session['user_email'] }})</a>
+                </div>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="main-content">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

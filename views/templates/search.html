@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Buscar Libros</h2>
+<form action="{{ url_for('main.search') }}" method="GET" class="search-form">
+    <input type="text" name="q" placeholder="Escribe el nombre del libro..." value="{{ query }}" required class="search-bar">
+    <button type="submit">Buscar</button>
+</form>
+
+{% if results %}
+    <div class="search-results">
+        {% for item in results %}
+            <div class="result-item" style="display: flex; gap: 15px; align-items: start;">
+                
+                {% set image_url = item.volumeInfo.imageLinks.thumbnail if item.volumeInfo.imageLinks else 'https://via.placeholder.com/128x192?text=Sin+Portada' %}
+                
+                <img src="{{ image_url }}" alt="Portada" style="width: 80px; height: auto; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                
+                <div>
+                    <strong>{{ item.volumeInfo.title }}</strong> <br>
+                    <span style="color: #666;">{{ item.volumeInfo.authors | join(', ') if item.volumeInfo.authors else 'Anónimo' }}</span>
+                    <br><br>
+                    <a href="{{ url_for('main.book_detail', google_book_id=item.id) }}" class="btn">Ver Información</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

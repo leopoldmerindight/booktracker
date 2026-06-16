@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mi Biblioteca Personal</h2>
+<p>Aquí tienes el seguimiento de los libros que estás leyendo actualmente</p>
+
+<div class="book-grid">
+    {% for book in books %}
+        <div class="book-card" style="display: flex; gap: 15px; align-items: start;">
+            
+            <img src="{{ book.image_url }}" alt="Portada de {{ book.title }}" style="width: 70px; height: auto; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
+            
+           <div style="flex: 1;">
+                <h3 style="margin-top: 0; margin-bottom: 5px; font-size: 1.1em;">{{ book.title }}</h3>
+                <p style="margin: 2px 0; color: #555;"><strong>Autor:</strong> {{ book.authors }}</p>
+                <p style="margin: 2px 0;"><strong>Progreso:</strong> Pág. {{ book.current_page }} de {{ book.page_count }}</p>
+                <br>
+                
+                <div style="display: flex; gap: 10px;">
+                    <a href="{{ url_for('main.book_detail', google_book_id=book.google_book_id) }}" class="btn" style="padding: 5px 10px; font-size: 0.9em;">Ver / Actualizar</a>
+                    
+                    <form action="{{ url_for('main.delete_book', google_book_id=book.google_book_id) }}" method="POST">
+                        <button type="submit" class="btn" style="background-color: #e74c3c; padding: 5px 10px; font-size: 0.9em;" onclick="return confirm('¿Estás seguro de que deseas eliminar este libro y todas sus notas de tu lista?');">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    {% else %}
+        <p>No tienes libros en tu lista de lectura. ¡Utiliza el buscador para añadir tu primer libro!</p>
+    {% endfor %}
+</div>
+{% endblock %}

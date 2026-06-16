@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="book-detail-container">
+  <div style="display: flex; gap: 20px; align-items: start; margin-bottom: 20px;">
+        <img src="{{ image_url }}" alt="Portada de {{ book.title }}" style="width: 150px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        
+        <div>
+            <h2>{{ book.title }}</h2>
+            <p><strong>Autor(es):</strong> {{ book.authors }}</p>
+            <p><strong>Fecha de Publicación:</strong> {{ book.published_date }}</p>
+            <p><strong>Total de Páginas:</strong> {{ book.page_count }}</p>
+        </div>
+    </div>
+    {% if is_saved %}
+        <p class="badge">Este libro está en tu lista de lectura </p>
+        
+        <form method="POST" class="inline-form">
+            <input type="hidden" name="action" value="update_page">
+            <label>¿En qué página te quedaste?</label>
+            <input type="number" name="current_page" value="{{ progress.current_page }}" min="0" max="{{ book.page_count }}" required>
+            <button type="submit">Guardar Progreso</button>
+        </form>
+    {% else %}
+        <form method="POST">
+            <input type="hidden" name="action" value="save">
+            <button type="submit" class="btn-success">Agregar a mi Lista de Lectura</button>
+        </form>
+    {% endif %}
+
+   <hr>
+
+    <h3>Mis Notas Privadas</h3>
+    <form method="POST" class="comment-form">
+        <input type="hidden" name="action" value="comment">
+        <textarea name="comment_text" placeholder="Escribe un apunte o comentario privado..." required></textarea>
+        <button type="submit">Guardar Nota</button>
+    </form>
+
+    <div class="comments-list">
+        {% for comment in comments %}
+            <div class="comment-box">
+                <small style="color: #888;">{{ comment.timestamp }}</small>
+                <p style="margin-top: 5px;">{{ comment.comment_text }}</p>
+            </div>
+        {% else %}
+            <p>Aún no tienes notas privadas para este libro.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
